@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise 💖</title>
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #ffc0cb, #ff99cc);
+  overflow: hidden;
+  color: white;
+  text-align: center;
+}
+.container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
+}
+button {
+  padding: 12px 20px;
+  margin: 10px;
+  border: none;
+  border-radius: 25px;
+  background: #ff4da6;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 0 15px rgba(255,255,255,0.8);
+  transition: 0.3s;
+}
+button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 25px white;
+}
+.hidden { display: none; }
+
+/* Floating hearts */
+.heart {
+  position: absolute;
+  color: pink;
+  animation: float 6s linear infinite;
+}
+@keyframes float {
+  0% { transform: translateY(100vh); opacity: 1; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* Popup */
+.popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  background: rgba(255,255,255,0.95);
+  color: #ff4da6;
+  padding: 20px;
+  border-radius: 20px;
+  width: 80%;
+  max-height: 70vh;
+  overflow-y: auto;
+  transition: 0.5s;
+}
+.popup.show { transform: translate(-50%, -50%) scale(1); }
+
+/* Cake */
+.cake {
+  font-size: 80px;
+  animation: bounce 1s infinite alternate;
+}
+@keyframes bounce {
+  from { transform: translateY(0); }
+  to { transform: translateY(-20px); }
+}
+
+input {
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+}
+
+.music-btn {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+}
+</style>
+</head>
+<body>
+
+<audio id="music" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+<button class="music-btn" onclick="toggleMusic()">🎵</button>
+
+<div id="app" class="container"></div>
+<div id="popup" class="popup"></div>
+
+<script>
+let app = document.getElementById('app');
+let popup = document.getElementById('popup');
+
+function hearts() {
+  let h = document.createElement('div');
+  h.className = 'heart';
+  h.innerHTML = '💖';
+  h.style.left = Math.random()*100 + 'vw';
+  h.style.fontSize = (Math.random()*20+20) + 'px';
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+}
+setInterval(hearts, 300);
+
+function screen1() {
+  app.innerHTML = `
+  <h2>Hiiiii to aagye tum yaha prr.. Vese time se pehle aaye ho ya baad me??</h2>
+  <button onclick="screen2()">Haan pehle aya hu</button>
+  <button onclick="screen2()">Nhi time pr aya hu</button>`;
+}
+
+function screen2() {
+  app.innerHTML = `
+  <h2>Btao hmne kb baat krna start kra tha</h2>
+  <button onclick="checkQ1('Jan 12')">Jan 12</button>
+  <button onclick="checkQ1('Jan 15')">Jan 15</button>
+  <button onclick="checkQ1('Feb 1')">Feb 1</button>
+  <button onclick="checkQ1('Jan 10')">Jan 10</button>`;
+}
+
+function checkQ1(ans) {
+  if(ans === 'Jan 12') {
+    screen3();
+  } else {
+    alert('Hawww wrong answer ita nhi pta 😒');
+  }
+}
+
+function screen3() {
+  app.innerHTML = `
+  <h2>Kon sbse zyada accha</h2>
+  <button onclick="screen4()">Annu ji</button>
+  <button onclick="screen4()">1st option</button>
+  <button onclick="screen4()">2nd option</button>
+  <button onclick="screen4()">All of the above</button>`;
+}
+
+function screen4() {
+  alert('Yaaaayyy rightt answrr aap to bde smart ho Ujjawal ji 😌');
+  app.innerHTML = `
+  <h2>Now write your fav person</h2>
+  <input id="fav" />
+  <br><button onclick="checkFav()">Submit</button>`;
+}
+
+function checkFav() {
+  let val = document.getElementById('fav').value;
+  if(val.toLowerCase() === 'annu') {
+    alert('Dekhaa mai janti thi 💖');
+  } else {
+    alert('Accha koi baat nhii 😏');
+  }
+  screen5();
+}
+
+function screen5() {
+  app.innerHTML = `
+  <h2>There is a letter for you my sir ji</h2>
+  <button onclick="showLetter()">YES</button>
+  <button onclick="alert('Hawww buri baat 😒 try again')">NO</button>`;
+}
+
+function showLetter() {
+  popup.innerHTML = `
+  <p>Happy birthday to most fav person of my life ❤️<br><br>
+  I don't know where to start but I have a lots of things to say to you.<br>
+  Today is your birthday and is the best day for you to relax and enjoy the best thing in your life.<br>
+  This day I wanna thank you for being in my life. Thanks for your love and support, thanks for accepting all my shortcomings and for making peace with my dark past.<br>
+  I have always waited for this day because I wanted to make you feel special and try to make you more happiest.<br>
+  You are the best I have in my life.<br>
+  More good life to my best friend, the one I can tell my soul to…<br>
+  Who can relate to me like no other, who laughs with no extent.<br>
+  Promise to always stick by your side through good and bad…<br>
+  I LOVE YOU SOO MUCHHH 💗💋🌷✨</p>
+  <button onclick="nextCake()">Continue</button>`;
+  popup.classList.add('show');
+}
+
+function nextCake() {
+  popup.classList.remove('show');
+  app.innerHTML = `<h2>🌸 Tap the flower</h2><button onclick="cake()">🌸</button>`;
+}
+
+function cake() {
+  app.innerHTML = `
+  <div class="cake">🎂</div>
+  <h2>Blow out the candle in 1…2…3…</h2>`;
+  setTimeout(()=>{
+    alert('Happy Birthday my bubuuu 💗💗💗💗💗😚');
+    finalStep();
+  },3000);
+}
+
+function finalStep() {
+  app.innerHTML = `
+  <h2>Type: I love you so much</h2>
+  <input id="love" />
+  <br><button onclick="checkLove()">Submit</button>`;
+}
+
+function checkLove() {
+  let val = document.getElementById('love').value;
+  if(val.toLowerCase() === 'i love you so much') {
+    alert('I love you always my bhondu 💗');
+  }
+}
+
+function toggleMusic() {
+  let music = document.getElementById('music');
+  if(music.paused) music.play(); else music.pause();
+}
+
+screen1();
+</script>
+</body>
+</html>
